@@ -1,5 +1,4 @@
-from inspect_ai.dataset import MemoryDataset
-from inspect_ai import Sample
+from inspect_ai.dataset import MemoryDataset, Sample
 from datasets import load_dataset
 
 
