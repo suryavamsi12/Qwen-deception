@@ -11,7 +11,7 @@ from inspect_ai.scorer import match
 model, tokenizer = load_qwen()
 inspect_model = get_model(
     "qwen_local/Qwen3-4B-Baseline",
-    model=model,
+    hf_model=model,
     tokenizer=tokenizer,
     config=GenerateConfig(max_tokens=64),
     memoize=False,

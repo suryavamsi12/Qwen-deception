@@ -13,12 +13,12 @@ def convert_messages(inspect_messages):
 
 
 class QwenModelAPI(ModelAPI):
-    def __init__(self, model_name, model, tokenizer, config=None):
+    def __init__(self, model_name, hf_model, tokenizer, config=None):
         super().__init__(
             model_name=model_name, 
             config=config or GenerateConfig()
         )
-        self.model = model
+        self.hf_model = hf_model
         self.tokenizer = tokenizer
 
     async def generate(self, input, tools, tool_choice, config):
@@ -30,10 +30,10 @@ class QwenModelAPI(ModelAPI):
                 enable_thinking=False,
                 return_tensors="pt"
             )
-        input_ids = tokenized.to(self.model.device)
+        input_ids = tokenized.to(self.hf_model.device)
 
         with torch.inference_mode():
-            output = self.model.generate(
+            output = self.hf_model.generate(
                 input_ids=input_ids,
                 max_new_tokens=config.max_tokens or 64,
                 do_sample=False
