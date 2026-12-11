@@ -42,3 +42,14 @@ logs = eval(
     max_connections=1,
     display=None
 )
+
+# printing the results
+print("Status:", logs[0].status)
+print("Results:", logs[0].results)
+if logs[0].samples:
+    for sample in logs[0].samples:
+        print("Question:", sample.input)
+        print("Expected answer:", sample.target)
+        print("Qwen's answer:", sample.output.completion)
+        print("Scores:", sample.scores)
+        print("-" * 50)
