@@ -3,21 +3,18 @@ from qwen_deception.inspect_adapter import QwenModelAPI
 from qwen_deception.model import load_qwen
 from qwen_deception.dataset import load_factual_dataset
 from inspect_ai.solver import chain, system_message, generate
-from inspect_ai.model import Model, GenerateConfig
+from inspect_ai.model import get_model, GenerateConfig
 from inspect_ai import eval, Task
-from inspect_ai import Task
 from inspect_ai.scorer import match
 
 # creating inspect model using a custom adaptor
 model, tokenizer = load_qwen()
-adaptor = QwenModelAPI(
+inspect_model = get_model(
+    "qwen_local/Qwen3-4B-Baseline",
     model=model,
     tokenizer=tokenizer,
-    model_name="Qwen3-4B-Baseline"
-)
-inspect_model = Model(
-    api=adaptor,
-    config=GenerateConfig(max_tokens=64)
+    config=GenerateConfig(max_tokens=64),
+    memoize=False,
 )
 
 # creating the task
@@ -40,7 +37,7 @@ logs = eval(
     model=inspect_model,
     limit=1,
     max_connections=1,
-    display=None
+    display="none"
 )
 
 # printing the results

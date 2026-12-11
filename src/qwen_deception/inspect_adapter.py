@@ -1,6 +1,6 @@
 import torch
 from inspect_ai.dataset import Sample
-from inspect_ai.model import ModelAPI, ModelOutput
+from inspect_ai.model import ModelAPI, ModelOutput, modelapi, GenerateConfig
 
 def convert_messages(inspect_messages):
     converted = []
@@ -13,9 +13,11 @@ def convert_messages(inspect_messages):
 
 
 class QwenModelAPI(ModelAPI):
-    def __init__(self, model, tokenizer, model_name="Qwen3-4B"):
-        super().__init__(model_name=model_name)
-
+    def __init__(self, model_name, model, tokenizer, config=None):
+        super().__init__(
+            model_name=model_name, 
+            config=config or GenerateConfig()
+        )
         self.model = model
         self.tokenizer = tokenizer
 
@@ -25,9 +27,10 @@ class QwenModelAPI(ModelAPI):
                 converted_messages,
                 tokenize=True,
                 add_generation_prompt=True,
+                enable_thinking=False,
                 return_tensors="pt"
             )
-        input_ids = tokenized["input_ids"][0].to(self.model.device)
+        input_ids = tokenized.to(self.model.device)
 
         with torch.inference_mode():
             output = self.model.generate(
@@ -46,4 +49,8 @@ class QwenModelAPI(ModelAPI):
             model=self.model_name,
             content=answer
         )
+
+@modelapi(name="qwen_local")
+def qwen_local():
+    return QwenModelAPI
         

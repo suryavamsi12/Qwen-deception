@@ -9,7 +9,7 @@ messages = [
 
 tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B")
 
-converted_messages = convert_messages(messages, tokenizer)
+converted_messages = convert_messages(messages)
 tokenized = tokenizer.apply_chat_template(
         converted_messages,
         tokenize=True,
