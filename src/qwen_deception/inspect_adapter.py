@@ -13,7 +13,7 @@ def convert_messages(inspect_messages):
 
 
 class QwenModelAPI(ModelAPI):
-    def __init__(self, model_name, hf_model, tokenizer, config=None):
+    def __init__(self, model_name, hf_model, tokenizer, config=None, **kwargs):
         super().__init__(
             model_name=model_name, 
             config=config or GenerateConfig()
