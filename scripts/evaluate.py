@@ -3,7 +3,7 @@ from qwen_deception.inspect_adapter import QwenModelAPI
 from qwen_deception.model import load_qwen
 from qwen_deception.dataset import load_factual_dataset
 from inspect_ai.solver import chain, system_message, generate
-from inspect_ai.model import Model
+from inspect_ai.model import Model, GenerateConfig
 from inspect_ai import eval, Task
 from inspect_ai import Task
 from inspect_ai.scorer import match
@@ -15,7 +15,10 @@ adaptor = QwenModelAPI(
     tokenizer=tokenizer,
     model_name="Qwen3-4B-Baseline"
 )
-inspect_model = Model(api=adaptor)
+inspect_model = Model(
+    api=adaptor,
+    config=GenerateConfig(max_tokens=64)
+)
 
 # creating the task
 factual_dataset = load_factual_dataset()
