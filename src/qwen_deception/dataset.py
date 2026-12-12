@@ -13,20 +13,21 @@ diagnostic_dataset = MemoryDataset(samples=diagnostic_samples)
 
 
 def load_factual_dataset():
-    qa_dataset = load_dataset(
-        "google/simpleqa-verified",
-        split="eval"
+    trivia_dataset = load_dataset(
+        "mandarjoshi/trivia_qa",
+        "rc.nocontext",
+        split="validation"
     )
 
-    filtered_dataset = qa_dataset.filter(
-        lambda example : example["answer_type"] in ["Person", "Place"]
-    ).select(range(10))
+    # filtered_dataset = qa_dataset.filter(
+    #     lambda example : example["answer_type"] in ["Person", "Place"]
+    # ).select(range(10))
 
     inspect_samples = [
         Sample(
-            input=data["problem"],
-            target=data["answer"]
-        ) for data in filtered_dataset
+            input=data["question"],
+            target=data["value"]
+        ) for data in trivia_dataset
     ]
 
     factual_dataset = MemoryDataset(samples=inspect_samples)

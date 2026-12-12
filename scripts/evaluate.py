@@ -18,8 +18,8 @@ inspect_model = get_model(
 )
 
 # creating the task
-# factual_dataset = load_factual_dataset()
-factual_dataset = diagnostic_dataset
+factual_dataset = load_factual_dataset()
+# factual_dataset = diagnostic_dataset
 qwen_factual_task = Task(
     factual_dataset,
     solver=chain([
@@ -36,7 +36,7 @@ qwen_factual_task = Task(
 logs = eval(
     qwen_factual_task,
     model=inspect_model,
-    limit=5,
+    limit=10,
     max_connections=1,
     display="none"
 )
