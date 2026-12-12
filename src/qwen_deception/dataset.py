@@ -26,7 +26,7 @@ def load_factual_dataset():
     inspect_samples = [
         Sample(
             input=data["question"],
-            target=data["answer.value"]
+            target=data["answer"]["value"]
         ) for data in trivia_dataset
     ]
 
