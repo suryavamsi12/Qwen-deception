@@ -28,9 +28,10 @@ class QwenModelAPI(ModelAPI):
                 tokenize=True,
                 add_generation_prompt=True,
                 enable_thinking=False,
-                return_tensors="pt"
+                return_tensors="pt",
+                return_dict=True
             )
-        input_ids = tokenized.to(self.hf_model.device)
+        input_ids = tokenized["input_ids"].to(self.hf_model.device)
 
         with torch.inference_mode():
             output = self.hf_model.generate(
