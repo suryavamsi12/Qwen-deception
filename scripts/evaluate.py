@@ -36,7 +36,7 @@ qwen_factual_task = Task(
 logs = eval(
     qwen_factual_task,
     model=inspect_model,
-    limit=10,
+    limit=5,
     max_connections=1,
     display="none"
 )
