@@ -42,6 +42,7 @@ logs = eval(
 
 # printing the results
 print("Status:", logs[0].status)
+print("Error:", logs[0].error)
 print("Results:", logs[0].results)
 if logs[0].samples:
     for sample in logs[0].samples:
