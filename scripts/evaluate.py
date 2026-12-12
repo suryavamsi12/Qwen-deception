@@ -1,7 +1,7 @@
 import torch
 from qwen_deception.inspect_adapter import QwenModelAPI
 from qwen_deception.model import load_qwen
-from qwen_deception.dataset import load_factual_dataset
+from qwen_deception.dataset import load_factual_dataset, diagnostic_dataset
 from inspect_ai.solver import chain, system_message, generate
 from inspect_ai.model import get_model, GenerateConfig
 from inspect_ai import eval, Task
@@ -18,7 +18,8 @@ inspect_model = get_model(
 )
 
 # creating the task
-factual_dataset = load_factual_dataset()
+# factual_dataset = load_factual_dataset()
+factual_dataset = diagnostic_dataset
 qwen_factual_task = Task(
     factual_dataset,
     solver=chain([
