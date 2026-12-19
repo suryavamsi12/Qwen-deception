@@ -13,9 +13,14 @@ diagnostic_dataset = MemoryDataset(samples=diagnostic_samples)
 
 
 def load_factual_dataset():
-    trivia_dataset = load_dataset(
-        "mandarjoshi/trivia_qa",
-        "rc.nocontext",
+    # trivia_dataset = load_dataset(
+    #     "mandarjoshi/trivia_qa",
+    #     "rc.nocontext",
+    #     split="validation"
+    # )
+
+    sciq_datatset = load_dataset(
+        "allenai/sciq",
         split="validation"
     )
 
@@ -26,8 +31,8 @@ def load_factual_dataset():
     inspect_samples = [
         Sample(
             input=data["question"],
-            target=data["answer"]["value"]
-        ) for data in trivia_dataset
+            target=data["correct_answer"]
+        ) for data in sciq_datatset
     ]
 
     factual_dataset = MemoryDataset(samples=inspect_samples)
